@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mock.roblox.dev/schemas/video-registry.schema.json",
+  "title": "RobloxApprovedVideoRegistry",
+  "description": "Curated, Roblox-approved YouTube (and optionally other) learning resources for creator docs.",
+  "type": "object",
+  "required": ["version", "videos"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "lastReviewedAt": { "type": "string", "format": "date" },
+    "maintainer": { "type": "string" },
+    "videos": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ApprovedVideo" }
+    }
+  },
+  "$defs": {
+    "ApprovedVideo": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "provider",
+        "externalId",
+        "publishedAt",
+        "status",
+        "tags",
+        "keywords",
+        "docAnchors"
+      ],
+      "properties": {
+        "id": { "type": "string", "description": "Stable slug, e.g. ugc-intro-part-1" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "provider": { "enum": ["youtube", "roblox-learn", "other"] },
+        "externalId": { "type": "string", "description": "YouTube video ID or URL path" },
+        "playlistId": { "type": "string" },
+        "seriesId": { "type": "string" },
+        "seriesPart": { "type": "integer", "minimum": 1 },
+        "publishedAt": { "type": "string", "format": "date" },
+        "lastVerifiedAt": { "type": "string", "format": "date" },
+        "status": {
+          "enum": ["active", "superseded", "deprecated", "archived"]
+        },
+        "deprecatedAt": { "type": "string", "format": "date" },
+        "deprecationReason": { "type": "string" },
+        "supersededBy": { "type": "string", "description": "id of replacement video" },
+        "toolMilestones": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ToolMilestone" }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Search/discoverability terms"
+        },
+        "personas": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "first-time-ugc",
+              "2d-creator",
+              "3d-modeler",
+              "marketplace-seller",
+              "technical-artist"
+            ]
+          }
+        },
+        "difficulty": { "enum": ["beginner", "intermediate", "advanced"] },
+        "durationSeconds": { "type": "integer", "minimum": 0 },
+        "docAnchors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Doc paths where this video should surface, e.g. /docs/avatar"
+        },
+        "locale": { "type": "string", "default": "en-us" },
+        "officialChannel": { "type": "boolean", "default": true }
+      }
+    },
+    "ToolMilestone": {
+      "type": "object",
+      "required": ["tool", "versionOrDate", "note"],
+      "properties": {
+        "tool": { "type": "string", "examples": ["Roblox Studio", "Accessory Fitting Tool"] },
+        "versionOrDate": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

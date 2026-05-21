@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "scope": "/docs/avatar",
+  "lastBuiltAt": "2026-05-21",
+  "topics": [
+    {
+      "id": "topic-ugc-fundamentals",
+      "title": "UGC fundamentals",
+      "tags": ["ugc", "marketplace", "overview"],
+      "keywords": ["user generated content", "creator journey", "sell items"],
+      "relatedPaths": ["/docs/avatar", "/docs/en-us/marketplace/publish-to-marketplace.md"],
+      "snippet": "Start here: overview video, UGC interview series, then publish checklist."
+    },
+    {
+      "id": "topic-rigid-vs-layered",
+      "title": "Rigid vs layered clothing",
+      "tags": ["rigid", "layered", "decision"],
+      "keywords": ["attach", "wrap", "deform", "cages"],
+      "relatedPaths": [
+        "/docs/en-us/art/accessories.md",
+        "/docs/en-us/art/accessories/layered-clothing.md"
+      ],
+      "snippet": "Rigid accessories attach to a point; layered clothing wraps and deforms on the avatar."
+    },
+    {
+      "id": "topic-cages",
+      "title": "Body & clothing cages",
+      "tags": ["cages", "layered-clothing", "technical"],
+      "keywords": ["body cage", "clothing cage", "conversion"],
+      "relatedPaths": ["/docs/avatar", "/docs/en-us/art/accessories/layered-clothing.md"],
+      "snippet": "Advanced layered pipeline — verify against current Studio import after tool milestones."
+    },
+    {
+      "id": "topic-before-upload",
+      "title": "Before you upload",
+      "tags": ["marketplace", "policy", "checklist"],
+      "keywords": ["moderation", "specifications", "publish", "rejection"],
+      "relatedPaths": [
+        "/docs/en-us/marketplace/marketplace-policy.md",
+        "/docs/en-us/art/accessories/specifications.md",
+        "/docs/en-us/marketplace/publish-to-marketplace.md"
+      ],
+      "snippet": "Policy → specs → publish guide → moderation troubleshooting."
+    },
+    {
+      "id": "topic-blender-studio",
+      "title": "Blender + Studio toolchain",
+      "tags": ["blender", "studio", "tools"],
+      "keywords": ["import", "export", "mesh", "rigging"],
+      "relatedPaths": ["/docs/avatar"],
+      "snippet": "Approved videos and docs grouped by tool milestones and verification dates."
+    }
+  ]
+}

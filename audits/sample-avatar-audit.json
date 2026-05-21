@@ -1,0 +1,215 @@
+{
+  "auditId": "avatar-hub-2026-05-21-mock",
+  "scope": {
+    "rootPaths": ["/docs/avatar", "/docs/en-us/art/accessories.md"],
+    "crawlDepth": 2
+  },
+  "generatedAt": "2026-05-21T12:00:00Z",
+  "modelVersions": {
+    "frictionAuditor": "gpt-doc-audit-v1-mock",
+    "noviceJourney": "novice-sim-v1-mock",
+    "conflictDetector": "graph-rules-v1-mock"
+  },
+  "summary": {
+    "frictionCount": 9,
+    "conflictCount": 2,
+    "staleSectionCount": 3,
+    "missingTopicCount": 4
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "type": "friction",
+      "severity": "high",
+      "path": "/docs/avatar",
+      "anchor": "turn-your-creativity",
+      "title": "Three equal entry paths without guidance",
+      "evidence": "2D shirt, 3D accessory, and layered clothing cards have parallel weight; no 'Start here' or decision tree.",
+      "userImpact": "Novice clicks layered clothing first, hits Blender/cages complexity, abandons.",
+      "proposedRevision": "Add 'Choose your path' wizard: 2D only → classic shirt; 3D prop/hat → rigid; clothing on body → layered. Show estimated time and tools.",
+      "confidence": 0.92
+    },
+    {
+      "id": "F-002",
+      "type": "novice_dropoff",
+      "severity": "high",
+      "path": "/docs/avatar",
+      "anchor": "whats-new",
+      "title": "'What's new' videos are not sequenced for first publish",
+      "evidence": "Shoes and cage conversion appear before foundational rigid accessory content in the spotlight band.",
+      "userImpact": "User assumes shoes are a beginner project.",
+      "proposedRevision": "Split band into 'Recommended path' (ordered) vs 'Latest releases' (changelog style with dates).",
+      "confidence": 0.88
+    },
+    {
+      "id": "F-003",
+      "type": "missing_topic",
+      "severity": "high",
+      "path": "/docs/avatar",
+      "title": "No pre-publish checklist on hub",
+      "evidence": "Marketplace policy linked from 4+ cards but no consolidated checklist (policy, specs, fees, moderation).",
+      "userImpact": "Creator publishes without reading specs; rejection without clear doc trail.",
+      "proposedRevision": "Add 'Before you upload' accordion linking policy, specifications, and publish guide in numbered order.",
+      "relatedPaths": [
+        "/docs/en-us/marketplace/publish-to-marketplace.md",
+        "/docs/en-us/marketplace/marketplace-policy.md",
+        "/docs/en-us/art/accessories/specifications.md"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "C-001",
+      "type": "conflict",
+      "severity": "medium",
+      "path": "/docs/en-us/art/accessories.md",
+      "title": "Inconsistent layered clothing URL paths",
+      "evidence": "accessories.md links to `/docs/en-us/accessories/layered-clothing.md` while avatar hub links to `/docs/en-us/art/accessories/layered-clothing.md`.",
+      "userImpact": "Search and bookmarks split across duplicates; one tree may stale.",
+      "proposedRevision": "Canonicalize to single path; add redirect and link checker rule.",
+      "relatedPaths": [
+        "/docs/avatar",
+        "/docs/en-us/art/accessories/layered-clothing.md",
+        "/docs/en-us/accessories/layered-clothing.md"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "C-002",
+      "type": "conflict",
+      "severity": "medium",
+      "path": "/docs/en-us/art/accessories.md",
+      "title": "Rigid vs layered terminology on hub vs child doc",
+      "evidence": "Hub card 'Create a 3D accessory' does not state non-deforming attach; child doc explains rigid vs clothing clearly.",
+      "userImpact": "User models a shirt as rigid accessory, fails fitting/moderation.",
+      "proposedRevision": "Hub card subtitle: 'Hats, weapons, props — attaches to a point, does not wrap the body.' Link 'Not sure?' decision link.",
+      "confidence": 0.87
+    },
+    {
+      "id": "S-001",
+      "type": "stale_content",
+      "severity": "medium",
+      "path": "/docs/avatar",
+      "anchor": "whats-new",
+      "title": "Video cards lack publish and verification dates",
+      "evidence": "No lastVerifiedAt or Studio version on embedded learning content.",
+      "userImpact": "User follows outdated cage workflow after tool update.",
+      "proposedRevision": "Surface 'Verified for Studio YYYY-MM' badge from video-registry.",
+      "confidence": 0.93
+    },
+    {
+      "id": "S-002",
+      "type": "stale_content",
+      "severity": "low",
+      "path": "/docs/en-us/art/accessories.md",
+      "title": "Resource table may lag new AFT flows",
+      "evidence": "Heavy reference to tutorials; no explicit tie to Accessory Fitting Tool milestone.",
+      "userImpact": "Intermediate creators miss faster Studio-native path.",
+      "proposedRevision": "Insert AFT quick path above long Blender tutorial chain when milestone >= 2023.",
+      "relatedPaths": ["/docs/en-us/art/accessories/accessory-fitting-tool.md"],
+      "confidence": 0.75
+    },
+    {
+      "id": "M-001",
+      "type": "missing_topic",
+      "severity": "medium",
+      "path": "/docs/avatar",
+      "title": "No glossary for UGC, cages, AFT on hub",
+      "evidence": "Terms appear in video titles and deep links without inline definitions.",
+      "userImpact": "Search scatter; users Google non-official explanations.",
+      "proposedRevision": "Add hover glossary component synced to creator glossary DB.",
+      "confidence": 0.85
+    },
+    {
+      "id": "M-002",
+      "type": "missing_topic",
+      "severity": "high",
+      "path": "/docs/avatar",
+      "title": "No moderation rejection / troubleshooting hub",
+      "evidence": "Moderation doc only under 'Dive deeper'; no failure recovery from publish flow.",
+      "userImpact": "First-time sellers stuck after rejection email.",
+      "proposedRevision": "Link 'Item rejected?' from hero and publish sections to moderated troubleshooting flowchart.",
+      "relatedPaths": ["/docs/en-us/marketplace/moderation.md"],
+      "confidence": 0.88
+    },
+    {
+      "id": "P-001",
+      "type": "proposed_revision",
+      "severity": "low",
+      "path": "/docs/avatar",
+      "title": "Consolidate duplicate Blender/Studio CTAs",
+      "evidence": "Get Blender / Get Studio repeat in 3 sections.",
+      "userImpact": "Visual noise; obscures unique section content.",
+      "proposedRevision": "Sticky 'Tools you need' sidebar once per page; section cards link to doc steps only.",
+      "confidence": 0.8
+    }
+  ],
+  "noviceJourneys": [
+    {
+      "persona": "Complete beginner — wants to sell a hat",
+      "goal": "Publish first rigid accessory to Marketplace",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Land on /docs/avatar",
+          "expectedDoc": "/docs/avatar",
+          "friction": "Three cards — picks 'layered clothing' by mistake (sounds like clothing)",
+          "outcome": "confused"
+        },
+        {
+          "step": 2,
+          "action": "Watch 'Make your own shoes' from What's new",
+          "expectedDoc": "video-registry: layered-shoes",
+          "friction": "Advanced topic; no prerequisite list",
+          "outcome": "abandoned"
+        },
+        {
+          "step": 3,
+          "action": "Search YouTube 'Roblox hat tutorial'",
+          "expectedDoc": "video-registry (approved)",
+          "friction": "Leaves official docs; may find deprecated import workflow",
+          "outcome": "abandoned"
+        }
+      ]
+    },
+    {
+      "persona": "2D artist — first classic shirt",
+      "goal": "Upload a classic shirt",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Clicks 'Design a 2D classic shirt'",
+          "expectedDoc": "/docs/en-us/art/classic-clothing.md",
+          "friction": "Low — clearest path",
+          "outcome": "success"
+        },
+        {
+          "step": 2,
+          "action": "Looks for video help on hub",
+          "expectedDoc": "curated 2D path",
+          "friction": "No 2D-specific video in What's new band",
+          "outcome": "confused"
+        }
+      ]
+    }
+  ],
+  "toolMilestones": [
+    {
+      "tool": "Accessory Fitting Tool",
+      "changeDate": "2023-01-01",
+      "affectedPaths": [
+        "/docs/en-us/art/accessories/creating-rigid.md",
+        "/docs/en-us/art/accessories/accessory-fitting-tool.md"
+      ],
+      "staleRisk": "high"
+    },
+    {
+      "tool": "Layered clothing / cage system",
+      "changeDate": "2024-01-01",
+      "affectedPaths": [
+        "/docs/en-us/art/accessories/layered-clothing.md",
+        "/docs/avatar"
+      ],
+      "staleRisk": "high"
+    }
+  ]
+}
