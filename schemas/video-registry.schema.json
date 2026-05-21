@@ -59,6 +59,21 @@
           "items": { "type": "string" },
           "description": "Search/discoverability terms"
         },
+        "searchKeywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Expanded search facets (synonyms, aliases); defaults to keywords if omitted"
+        },
+        "docUrls": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Official doc paths linked from this video card"
+        },
+        "externalDocs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ExternalDocLink" },
+          "description": "Curated external doc links surfaced in search (not open web)"
+        },
         "personas": {
           "type": "array",
           "items": {
@@ -80,6 +95,15 @@
         },
         "locale": { "type": "string", "default": "en-us" },
         "officialChannel": { "type": "boolean", "default": true }
+      }
+    },
+    "ExternalDocLink": {
+      "type": "object",
+      "required": ["title", "url"],
+      "properties": {
+        "title": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "lastVerifiedAt": { "type": "string", "format": "date" }
       }
     },
     "ToolMilestone": {

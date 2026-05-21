@@ -8,6 +8,18 @@
 │  Every Roblox user is represented by an avatar…                          │
 │  [▶ Overview — approved]  [Visit Marketplace]                            │
 ├─────────────────────────────────────────────────────────────────────────┤
+│  SEARCH CURATED RESOURCES (NEW — resource findability)                   │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ ⌕  Search videos, docs, tags, keywords…                          │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│  [Persona ▼] [Difficulty ▼] [Sort ▼] [ ] Include deprecated            │
+│  Approved registry only — not open web                                   │
+│  ── Results (query ≥ 2 chars) ──                                         │
+│  VIDEOS (n)  │ title · Video badge · Pub'd · Verified · tags · snippet  │
+│  DOCS (n)    │ title · Doc badge · path · dates · snippet               │
+│  TOPICS (n)  │ UGC fundamentals · Rigid vs layered · Before upload…     │
+│  (empty) No approved matches — try cage, ugc, marketplace              │
+├─────────────────────────────────────────────────────────────────────────┤
 │  CHOOSE YOUR PATH (NEW)                                                  │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                     │
 │  │ 2D classic   │ │ 3D rigid     │ │ 3D layered   │                     │
@@ -40,4 +52,4 @@
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-React implementation: `AvatarDocsAugmentation.tsx` + `CuratedLearningPath.tsx`.
+React implementation: `AvatarDocsAugmentation.tsx` + `CuratedResourceSearch.tsx` + `CuratedLearningPath.tsx`.

@@ -14,6 +14,8 @@
       "status": "active",
       "tags": ["overview", "marketplace", "ugc"],
       "keywords": ["avatar", "creator", "introduction", "sell items"],
+      "searchKeywords": ["hub overview", "getting started", "ugc intro"],
+      "docUrls": ["/docs/avatar"],
       "personas": ["first-time-ugc"],
       "difficulty": "beginner",
       "durationSeconds": 180,
@@ -83,6 +85,18 @@
       "status": "active",
       "tags": ["layered-clothing", "shoes", "cages"],
       "keywords": ["footwear", "wrap", "deform", "layer"],
+      "searchKeywords": ["shoes tutorial", "layered shoes", "beginner mistake"],
+      "docUrls": [
+        "/docs/en-us/art/accessories/layered-clothing.md",
+        "/docs/en-us/art/accessories/layered-clothing.md"
+      ],
+      "externalDocs": [
+        {
+          "title": "Layered clothing overview",
+          "url": "https://create.roblox.com/docs/en-us/art/accessories/layered-clothing",
+          "lastVerifiedAt": "2026-05-21"
+        }
+      ],
       "personas": ["3d-modeler", "technical-artist"],
       "difficulty": "advanced",
       "docAnchors": ["/docs/avatar", "/docs/en-us/art/accessories/layered-clothing"],
@@ -106,6 +120,8 @@
       "status": "active",
       "tags": ["cages", "layered-clothing", "technical"],
       "keywords": ["body cage", "clothing cage", "conversion", "rigging"],
+      "searchKeywords": ["cage conversion", "cages", "layered pipeline"],
+      "docUrls": ["/docs/avatar", "/docs/en-us/art/accessories/layered-clothing.md"],
       "personas": ["technical-artist"],
       "difficulty": "advanced",
       "docAnchors": ["/docs/avatar"],

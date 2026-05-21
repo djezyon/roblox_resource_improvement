@@ -11,7 +11,7 @@
     "conflictDetector": "graph-rules-v1-mock"
   },
   "summary": {
-    "frictionCount": 9,
+    "frictionCount": 10,
     "conflictCount": 2,
     "staleSectionCount": 3,
     "missingTopicCount": 4
@@ -28,6 +28,19 @@
       "userImpact": "Novice clicks layered clothing first, hits Blender/cages complexity, abandons.",
       "proposedRevision": "Add 'Choose your path' wizard: 2D only → classic shirt; 3D prop/hat → rigid; clothing on body → layered. Show estimated time and tools.",
       "confidence": 0.92
+    },
+    {
+      "id": "F-010",
+      "type": "friction",
+      "severity": "high",
+      "path": "/docs/avatar",
+      "anchor": "chrome-search",
+      "title": "No unified search across curated external resources",
+      "evidence": "Global docs search does not index Roblox-approved YouTube registry or persona topic bundles; creators search YouTube/Google for 'cage conversion' or 'first hat tutorial'.",
+      "userImpact": "Leaves official docs for unvetted tutorials; increases stale-workflow risk after tool milestones.",
+      "proposedRevision": "Add hub search bar over video-registry + linked doc paths + topic index; approved-only results grouped Videos | Docs | Topics.",
+      "relatedPaths": ["/docs/avatar"],
+      "confidence": 0.91
     },
     {
       "id": "F-002",

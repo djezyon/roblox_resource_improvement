@@ -14,25 +14,28 @@ Phased delivery from mock → production-capable system. Estimates assume a smal
 | Research summary | ✅ `research/avatar-docs-research.md` |
 | Video registry schema + sample data | ✅ `schemas/`, `data/` |
 | Sample LLM audit output | ✅ `audits/sample-avatar-audit.json` |
-| React UI mocks | ✅ `mocks/` |
-| Pipeline architecture | ✅ `architecture/pipeline.md` |
+| React UI mocks (incl. search) | ✅ `mocks/` |
+| Pipeline + search architecture | ✅ `architecture/pipeline.md`, `architecture/search.md` |
+| Search index sample | ✅ `data/search-index.sample.json` |
 
 **Exit criteria:** Product/docs agree on hub changes (curated path vs what's new) and registry fields.
 
 ---
 
-## Phase 1 — MVP: Curated learning on hub
+## Phase 1 — MVP: Curated learning + search on hub
 
 **Duration:** 4–6 weeks  
-**Impact:** Highest user-visible win (feedback #1, #2).
+**Impact:** Highest user-visible win — **resource findability** (search) + curated paths (#1, #2).
 
 | # | Work item | Notes |
 |---|-----------|--------|
-| 1.1 | Ship **Roblox-approved video registry** (JSON in repo or CMS) | Start with 8–12 videos on `/docs/avatar` |
-| 1.2 | **CuratedLearningPath** component on hub | Personas: first-time UGC, 2D, 3D rigid, layered |
-| 1.3 | Video card metadata UI | Published date, tags, difficulty, deprecated badge |
-| 1.4 | Replace raw playlist CTA with **filtered playlist** | Same IDs, registry-driven order |
-| 1.5 | Editorial workflow | Quarterly review + `lastVerifiedAt` |
+| 1.1 | Ship **Roblox-approved video registry** (JSON in repo or CMS) | Start with 8–12 videos on `/docs/avatar`; `searchKeywords`, `docUrls` |
+| 1.2 | **Hub search bar** (`CuratedResourceSearch`) | Client/API search over videos, docs, topics — approved only |
+| 1.3 | Build **search index** from registry + hub doc paths + topic bundles | `search-index.json`; heuristic ranker MVP |
+| 1.4 | **CuratedLearningPath** component on hub | Personas: first-time UGC, 2D, 3D rigid, layered |
+| 1.5 | Video card metadata UI | Published date, tags, difficulty, deprecated badge |
+| 1.6 | Replace raw playlist CTA with **filtered playlist** | Same IDs, registry-driven order |
+| 1.7 | Editorial workflow | Quarterly review + `lastVerifiedAt` |
 
 **Dependencies:** YouTube oEmbed/API for dates; editorial owner.
 
@@ -47,8 +50,8 @@ Phased delivery from mock → production-capable system. Estimates assume a smal
 
 | # | Work item | Notes |
 |---|-----------|--------|
-| 2.1 | Doc + video **embedding index** per section | Reuse search infra if exists |
-| 2.2 | **Ranker** for “Recommended resources” slots | Topic + recency + official boost |
+| 2.1 | Doc + video **embedding index** per section | Upgrade hub search from lexical to semantic |
+| 2.2 | **Ranker** for search + “Recommended resources” slots | Topic + recency + milestone + official boost |
 | 2.3 | **Tool milestone timeline** component | Feed from Studio release notes |
 | 2.4 | Stale badges when `lastVerifiedAt` < milestone date | Link to updated doc/video |
 | 2.5 | Extend registry to **official doc pages** (not only video) | Unified resource type |

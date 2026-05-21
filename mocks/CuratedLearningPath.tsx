@@ -182,8 +182,8 @@ export function CuratedLearningPath({ docPath = "/docs/avatar" }: { docPath?: st
         </p>
         <h2 style={{ margin: "4px 0", fontSize: 20 }}>Curated learning path</h2>
         <p style={{ margin: 0, fontSize: 13, color: "#999" }}>
-          Suggested videos and order — no random YouTube search. Metadata: published, tags,
-          keywords, deprecation.
+          Suggested videos and order — use hub search above for videos, docs, and topics. Metadata:
+          published, tags, keywords, deprecation.
         </p>
       </header>
 

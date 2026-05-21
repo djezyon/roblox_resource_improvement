@@ -135,6 +135,8 @@ function simulateNoviceJourney(persona, goal, startPath):
 
 ## 4. Heuristic resource ranker
 
+> **Hub search:** Curated search bar, index sources, and MVP ranking for findability are documented in [search.md](./search.md).
+
 Score resources (docs, videos, samples) for a **slot** on a page.
 
 ```text

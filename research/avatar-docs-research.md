@@ -63,6 +63,8 @@ The page assumes creators self-select a track but does **not** label difficulty 
 
 **Pain point (feedback #1–2):** Creators are pushed to YouTube playlist or open search; no Roblox-approved registry with publish date, tags, keywords, or deprecation when tools change.
 
+**Pain point (findability):** No **unified search** across external learning resources — videos live on YouTube, docs on Creator Hub, topics in playlists. Creators cannot search "cage conversion" or "first hat" and get a single ranked list of **approved** videos + official doc links. Hub chrome has a global doc search, but it does not index curated YouTube or persona-specific topic bundles.
+
 ---
 
 ## Linked doc ecosystem (hub-and-spoke)
@@ -130,6 +132,7 @@ Child page example (`/docs/en-us/art/accessories.md`): dense reference (componen
 | Approved collection | Ad hoc cards | `video-registry` with tags, dates, deprecation |
 | LLM doc audit | Manual editorial | Automated friction + revision proposals |
 | Dumb-user audit | Implicit in copy | Journey-based failure points |
+| **Resource findability / search** | Playlist + scattered links | Curated hub search over registry + docs + topics |
 | Heuristic surfacing | Static sections | Rank by topic, date, tool milestone |
 | Gap/conflict detection | None visible | Cross-doc graph + conflict rules |
 
